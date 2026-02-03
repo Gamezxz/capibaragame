@@ -1,0 +1,311 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.625rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+    touch-action: none;
+  }
+}
+
+/* Game-specific styles */
+.game-container {
+  @apply relative w-full h-screen overflow-hidden;
+  background: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 50%, #90EE90 50%, #7CFC00 100%);
+}
+
+/* Character animations */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes attack-lunge {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(30px) scale(1.1); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes hurt-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px) rotate(-5deg); }
+  75% { transform: translateX(10px) rotate(5deg); }
+}
+
+@keyframes float-up {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-50px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+  50% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.9); }
+}
+
+@keyframes walk-bounce {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-5px) scaleY(0.95); }
+}
+
+.character-bounce {
+  animation: bounce 0.6s ease-in-out infinite;
+}
+
+.character-attack {
+  animation: attack-lunge 0.3s ease-out;
+}
+
+.character-hurt {
+  animation: hurt-shake 0.4s ease-in-out;
+}
+
+.character-walk {
+  animation: walk-bounce 0.4s ease-in-out infinite;
+}
+
+.damage-number {
+  animation: float-up 1s ease-out forwards;
+}
+
+.damage-crit {
+  animation: float-up 1.5s ease-out forwards, pulse-glow 0.5s ease-in-out 3;
+}
+
+.glow-effect {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* HP Bar styles */
+.hp-bar-container {
+  @apply relative w-full h-4 bg-gray-700 rounded-full overflow-hidden border-2 border-gray-600;
+}
+
+.hp-bar-fill {
+  @apply h-full transition-all duration-300 ease-out;
+  background: linear-gradient(90deg, #ff4444 0%, #ff6666 50%, #ff4444 100%);
+}
+
+.hp-bar-fill.high {
+  background: linear-gradient(90deg, #44ff44 0%, #66ff66 50%, #44ff44 100%);
+}
+
+.hp-bar-fill.medium {
+  background: linear-gradient(90deg, #ffff44 0%, #ffff66 50%, #ffff44 100%);
+}
+
+.hp-bar-fill.low {
+  background: linear-gradient(90deg, #ff4444 0%, #ff6666 50%, #ff4444 100%);
+}
+
+/* Card styles */
+.upgrade-card {
+  @apply relative p-4 rounded-xl border-2 cursor-pointer transition-all duration-200;
+  background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+  border-color: #ddd;
+}
+
+.upgrade-card:hover {
+  @apply transform -translate-y-1;
+  border-color: #ffd700;
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+}
+
+.upgrade-card.selected {
+  border-color: #ffd700;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+/* Button styles */
+.game-button {
+  @apply px-8 py-4 rounded-full font-bold text-lg transition-all duration-200;
+  background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+  color: #333;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.game-button:hover {
+  @apply transform -translate-y-1 scale-105;
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+}
+
+.game-button:active {
+  @apply transform translate-y-0 scale-100;
+}
+
+.game-button-secondary {
+  @apply px-6 py-3 rounded-full font-semibold text-base transition-all duration-200;
+  background: linear-gradient(135deg, #4a90d9 0%, #357abd 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(74, 144, 217, 0.4);
+}
+
+.game-button-secondary:hover {
+  @apply transform -translate-y-1;
+  box-shadow: 0 8px 25px rgba(74, 144, 217, 0.6);
+}
+
+/* Ground scrolling */
+.ground {
+  @apply absolute bottom-0 w-full;
+  height: 50%;
+  background: linear-gradient(180deg, #90EE90 0%, #228B22 100%);
+}
+
+.ground-pattern {
+  @apply absolute bottom-0 w-full h-full;
+  background-image: 
+    radial-gradient(circle at 20% 80%, #7CFC00 2%, transparent 2%),
+    radial-gradient(circle at 40% 70%, #7CFC00 3%, transparent 3%),
+    radial-gradient(circle at 60% 85%, #7CFC00 2%, transparent 2%),
+    radial-gradient(circle at 80% 75%, #7CFC00 3%, transparent 3%);
+  background-size: 100px 100px;
+  animation: scroll-ground 2s linear infinite;
+}
+
+@keyframes scroll-ground {
+  0% { background-position: 0 0; }
+  100% { background-position: -100px 0; }
+}
+
+/* Clouds */
+.cloud {
+  @apply absolute opacity-80;
+  background: white;
+  border-radius: 50px;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  @apply absolute bg-white rounded-full;
+}
+
+/* Timer bar */
+.timer-bar {
+  @apply h-2 bg-gray-700 rounded-full overflow-hidden;
+}
+
+.timer-bar-fill {
+  @apply h-full bg-gradient-to-r from-green-400 to-green-600 transition-all duration-100;
+  transition-timing-function: linear;
+}
+
+/* Stats display */
+.stat-box {
+  @apply px-3 py-1 rounded-lg text-sm font-bold;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+}
+
+/* Shop item */
+.shop-item {
+  @apply p-4 rounded-xl border-2 transition-all duration-200;
+  background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);
+  border-color: #ddd;
+}
+
+.shop-item:hover {
+  border-color: #4a90d9;
+  box-shadow: 0 4px 15px rgba(74, 144, 217, 0.2);
+}
+
+.shop-item.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Particle effects */
+.particle {
+  @apply absolute pointer-events-none;
+}
+
+.hit-spark {
+  @apply w-4 h-4 rounded-full;
+  background: radial-gradient(circle, #ffff00 0%, #ff6600 50%, transparent 70%);
+  animation: spark 0.3s ease-out forwards;
+}
+
+@keyframes spark {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .game-button {
+    @apply px-6 py-3 text-base;
+  }
+  
+  .upgrade-card {
+    @apply p-3;
+  }
+}
